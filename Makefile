@@ -8,23 +8,27 @@ RM = rm -fr
  
 SRCS =	main.c \
 		parse.c \
+		arg_filter.c \
+		utilitis.c
+
  
-OBJS = $(SRCS:.c=.o)
- 
-all:		$(NAME)
- 
-$(NAME):	$(OBJS)
-			$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
- 
-%.o:		%.c
-			$(CC) $(CFLAGS) -c $< -o $@
- 
+OBJS    = $(SRCS:.c=.o)
+HEADER  = philo.h
+
+all: $(NAME)
+
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+
+%.o: %.c $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@
+
 clean:
-			$(RM) $(OBJS)
- 
-fclean:		clean
-			$(RM) $(NAME)
- 
-re:			fclean all
- 
-.PHONY:		all clean fclean re
+	rm -f $(OBJS)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re
