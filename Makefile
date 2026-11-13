@@ -1,19 +1,20 @@
-NAME = philo
- 
-CC = cc
-CFLAGS = -Wall -Wextra -Werror -pthread
-AR = ar
-ARFLAGS = rcs
-RM = rm -fr
- 
-SRCS =	main.c \
-		parse.c \
-		arg_filter.c \
-		utilitis.c
+NAME	= philo
 
- 
-OBJS    = $(SRCS:.c=.o)
-HEADER  = philo.h
+CC		= cc
+CFLAGS	= -Wall -Wextra -Werror -pthread
+
+SRCS	=	main.c \
+			parse.c \
+			init.c \
+			routine.c \
+			monitor.c \
+			time.c \
+			print.c \
+			clean.c \
+			utilitis.c
+
+OBJS	= $(SRCS:.c=.o)
+HEADER	= philo.h
 
 all: $(NAME)
 
@@ -31,4 +32,7 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+debug: CFLAGS += -g -fsanitize=thread
+debug: re
+
+.PHONY: all clean fclean re debug
