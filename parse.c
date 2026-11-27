@@ -4,19 +4,23 @@ static int	is_valid(char **argv)
 {
 	int	i;
 	int	j;
-	char	*str;
 
 	i = 1;
 	while (argv[i] != NULL)
 	{
 		j = 0;
-		str = ft_strtrim(argv[i], " +");
-		if (!str[j])
-			return (0);
-		while (str[j])
+		while (argv[i][j] == ' ')
+			j++;
+		if (argv[i][j] == '+')
+			j++;
+		if (!(argv[i][j] >= '0' && argv[i][j] <= '9'))
+			return(ERROR);
+		while (argv[i][j] >= '0' && argv[i][j] <= '9')
+			j++;
+		while (argv[i][j])
 		{
-			if (!((str[j] >= 48 && str[j] <= 57)))
-				return (ERROR);
+			if (!(argv[i][j] == ' '))
+				return(ERROR);
 			j++;
 		}
 		i++;
@@ -27,11 +31,9 @@ static int	is_valid(char **argv)
 static long	ft_atol(char *nptr)
 {
 	long	res;
-	long	val;
 	int		i;
 
 	res = 0;
-	val = 0;
 	i = 0;
 	while (nptr[i] == 32 || (nptr[i] >= 9 && nptr[i] <= 13))
 		i++;
@@ -39,22 +41,37 @@ static long	ft_atol(char *nptr)
 		i++;
 	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
-		val = nptr[i] - '0';
-		res = (res * 10) + val;
+		res = (res * 10) + (nptr[i] - '0');
+		if (res > __INT_MAX__)
+			return (-1);
 		i++;
 	}
-	if (res > __INT_MAX__)
-		return (__INT_MAX__);
-	else
-		return (res);
+	return (res);
 }
 
 int	parse_args(int argc, char **argv, t_data *data)
 {
+	int	i;
+
+	i = 1;
 	if ((argc != 5 && argc != 6) || is_valid(argv) != OK)
 	{
 		printf("not valid input\n");
 		return (ERROR);
+	}
+	if (ft_atol(argv[1]) == 0)
+	{
+		printf("Not enough philosophers\n");
+		return(ERROR);
+	}
+	while (argv[i])
+	{
+		if (ft_atol(argv[i]) < 0)
+		{
+			printf("too much time or too many philosophers\n");
+			return(ERROR);
+		}
+		i++;
 	}
 	data->nb_philos = ft_atol(argv[1]);
 	data->time_to_die = ft_atol(argv[2]);
@@ -62,5 +79,7 @@ int	parse_args(int argc, char **argv, t_data *data)
 	data->time_to_sleep = ft_atol(argv[4]);
 	if (argc == 6)
 		data->must_eat = ft_atol(argv[5]);
+	else
+		data->must_eat = -1;
 	return (OK);
 }
