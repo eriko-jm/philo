@@ -61,7 +61,7 @@ void	precise_sleep(long ms, t_data *data);
 void	print_status(t_philo *philo, char *msg);
 
 /* clean.c */
-
+void	cleanup(t_data *data);
 
 /* utilitis.c */
 

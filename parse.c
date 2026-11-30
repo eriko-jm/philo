@@ -49,6 +49,18 @@ static long	ft_atol(char *nptr)
 	return (res);
 }
 
+static void	init_times(int argc, char **argv, t_data *data)
+{
+	data->nb_philos = ft_atol(argv[1]);
+	data->time_to_die = ft_atol(argv[2]);
+	data->time_to_eat = ft_atol(argv[3]);
+	data->time_to_sleep = ft_atol(argv[4]);
+	if (argc == 6)
+		data->must_eat = ft_atol(argv[5]);
+	else
+		data->must_eat = -1;
+}
+
 int	parse_args(int argc, char **argv, t_data *data)
 {
 	int	i;
@@ -73,13 +85,6 @@ int	parse_args(int argc, char **argv, t_data *data)
 		}
 		i++;
 	}
-	data->nb_philos = ft_atol(argv[1]);
-	data->time_to_die = ft_atol(argv[2]);
-	data->time_to_eat = ft_atol(argv[3]);
-	data->time_to_sleep = ft_atol(argv[4]);
-	if (argc == 6)
-		data->must_eat = ft_atol(argv[5]);
-	else
-		data->must_eat = -1;
+	init_times(argc, argv, data);
 	return (OK);
 }
